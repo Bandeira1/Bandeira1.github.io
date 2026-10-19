@@ -143,6 +143,7 @@
   .proj .thumb{background:var(--bg-3);aspect-ratio:16/9;padding:.9rem;overflow:hidden}
   .proj .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:8px}
   .proj .body{padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;flex-grow:1}
+  .subt{margin:-.2rem 0 .2rem;font-size:.85rem;color:var(--ink-dim);font-weight:400}
   .kicker{margin:0;font-family:var(--mono);font-size:.74rem;color:var(--accent)}
   .proj h3,.wide h3{margin:0;font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:-.01em;line-height:1.2}
   .proj p.txt{margin:0;color:var(--ink-dim);font-size:.95rem;flex-grow:1}
@@ -209,7 +210,7 @@
       <a href="#stack">Stack</a>
       <a href="#contato">Contato</a>
     </div>
-    <a class="btn sm nav-cta" href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
+    <a class="btn sm nav-cta" href="curriculo-victor-bandeira.pdf" download>Currículo (PDF)</a>
     <button id="theme" aria-label="Alternar tema claro/escuro">◐</button>
   </div>
 </nav>
@@ -223,8 +224,8 @@
       <p class="lede">Transformo bases bagunçadas em indicadores confiáveis: limpo, valido e entrego um painel que alguém consegue usar na segunda de manhã.</p>
       <div class="ctas">
         <a class="btn primary" href="#projetos">Ver projetos →</a>
+        <a class="btn" href="curriculo-victor-bandeira.pdf" download>Baixar currículo</a>
         <a class="btn" href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
-        <a class="btn" href="https://github.com/Bandeira1">GitHub</a>
       </div>
       <div class="meter">
         <span><b>6</b>projetos publicados</span>
@@ -257,7 +258,8 @@
 <section id="destaque">
   <div class="wrap">
     <p class="secmeta accent">Projeto em destaque · out/2026</p>
-    <h2>Dos dados sujos ao insight: ODS Brasil</h2>
+    <h2>Dos dados sujos ao insight</h2>
+    <p class="subt" style="margin:-1.8rem 0 2.2rem;font-size:1rem">Indicadores ODS da ONU · Brasil</p>
     <article class="card feat">
       <div class="shot"><img src="images/ods.jpg" alt="Dashboard Power BI dos indicadores ODS do Brasil" loading="lazy"></div>
       <div class="body">
@@ -280,7 +282,7 @@
         <div class="thumb"><img src="images/olist.jpg" alt="Dashboard Looker Studio da análise de atrasos de entrega" loading="lazy"></div>
         <div class="body">
           <p class="kicker">Python · Pandas · Looker Studio</p>
-          <h3>R$ 1,35 Milhão Perdidos no Caminho</h3>
+          <h3>O Preço do Atraso</h3><p class="subt">Análise logística · Olist</p>
           <p class="txt">100 mil pedidos do e-commerce brasileiro: atrasos de entrega ligados a R$ 1,35 milhão em receita impactada. Parceria com a Semantix.</p>
           <a class="go" href="https://github.com/Bandeira1/o-preco-do-atraso">Ver no GitHub →</a>
         </div>
@@ -289,7 +291,7 @@
         <div class="thumb"><img src="images/londres.jpg" alt="Dashboard Power BI de criminalidade em Londres 2008–2016" loading="lazy"></div>
         <div class="body">
           <p class="kicker">BigQuery · Python · Power BI</p>
-          <h3>Decifrando Londres</h3>
+          <h3>Decifrando Londres</h3><p class="subt">Criminalidade em Londres · 2008–2016</p>
           <p class="txt">6,45 milhões de crimes (2008–2016) com CTEs no BigQuery: queda até 2014, retomada depois, e Violence Against the Person crescendo 45%.</p>
           <a class="go" href="https://github.com/Bandeira1/decifrando-londres">Ver no GitHub →</a>
         </div>
@@ -298,7 +300,7 @@
         <div class="thumb"><img src="images/enem.jpg" alt="Dashboard Looker Studio do ENEM 2023 em São Paulo" loading="lazy"></div>
         <div class="body">
           <p class="kicker">Python · SQL · Looker Studio</p>
-          <h3>O Que 141 Mil Provas Revelam</h3>
+          <h3>O Que 141 Mil Provas Revelam</h3><p class="subt">Desempenho no ENEM 2023 · São Paulo</p>
           <p class="txt">141.339 candidatos do ENEM-SP integrados de três tabelas, comparando municípios, tipo de escola e dificuldade por área. Projeto final EBAC.</p>
           <a class="go" href="https://github.com/Bandeira1/o-que-141-mil-provas-revelam">Ver no GitHub →</a>
         </div>
@@ -307,7 +309,7 @@
         <div class="thumb"><img src="images/vendas.jpg" alt="Dashboard Power BI de vendas por produto" loading="lazy"></div>
         <div class="body">
           <p class="kicker">Power BI · DAX · Power Query</p>
-          <h3>Faro Certo para Vendas</h3>
+          <h3>Faro Certo para Vendas</h3><p class="subt">Dashboard comercial · Pet Caramelo</p>
           <p class="txt">R$ 126 milhões em receita analisados por produto e mercado, com medidas DAX e leitura rápida para o time comercial.</p>
           <a class="go" href="https://github.com/Bandeira1/faro-certo-para-vendas">Ver no GitHub →</a>
         </div>
@@ -315,10 +317,10 @@
     </div>
 
     <article class="card wide">
-      <div class="thumb-wide"><img src="images/sabores.jpg" alt="Dashboard Power BI do restaurante O Sabor da Terra" loading="lazy"></div>
+      <div class="thumb-wide"><img src="images/sabores.jpg" alt="Dashboard Power BI SQL com Tempero" loading="lazy"></div>
       <div class="body">
         <p class="kicker">MySQL · Modelagem relacional · Power BI</p>
-        <h3>SQL com Tempero</h3>
+        <h3>SQL com Tempero</h3><p class="subt">Banco de dados de restaurante · MySQL</p>
         <p class="txt">Banco relacional do zero para um restaurante (DDL/DML, JOINs, views e funções) e um painel de vendas em cima dele: R$ 2.239 em 49 pedidos, com receita por dia, categoria e funcionário.</p>
         <p class="txt"><b style="color:var(--warn);font-weight:500">Achado:</b> 55% dos pedidos apontam para clientes que não existem no cadastro, uma falha de integridade que a chave estrangeira deveria ter barrado.</p>
         <a class="go" href="https://github.com/Bandeira1/sql-com-tempero">Ver no GitHub →</a>

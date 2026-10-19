@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Bandeira — Analista de Dados</title>
+<meta name="description" content="Analista de Dados em Indaiatuba/SP. Transformo bases bagunçadas em indicadores confiáveis com SQL, Python e Power BI.">
+<meta property="og:title" content="Victor Bandeira — Analista de Dados">
+<meta property="og:description" content="Projetos de dados com SQL, Python, BigQuery e Power BI.">
+<meta property="og:image" content="https://bandeira1.github.io/images/ods.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -11,206 +15,313 @@
   :root{
     --bg:#0f1720;
     --bg-2:#16212c;
+    --bg-3:#0b1219;
     --ink:#e9eef2;
+    --ink-2:#c8d3db;
     --ink-dim:#8fa0ad;
     --line:#28353f;
+    --line-2:#3a4a57;
+    --dot:#223040;
     --accent:#3aa0ff;
+    --accent-ink:#0f1720;
+    --accent-hover:#7cc0ff;
     --accent-soft:#215480;
+    --warn:#f59e0b;
+    --ok:#4ade80;
+    --shadow:0 30px 80px rgba(0,0,0,.45);
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
     --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   }
-  :root:not([data-theme="dark"]) [data-light-only]{display:none}
   html[data-theme="light"]{
     --bg:#eef3f8;
-    --bg-2:#e0eaf2;
+    --bg-2:#ffffff;
+    --bg-3:#e3ebf2;
     --ink:#12202b;
+    --ink-2:#2b3e4c;
     --ink-dim:#4c6272;
     --line:#c7d6e1;
+    --line-2:#9fb4c4;
+    --dot:#cfdbe5;
     --accent:#0a66c2;
+    --accent-ink:#ffffff;
+    --accent-hover:#084f96;
     --accent-soft:#8fbde8;
+    --warn:#b45309;
+    --ok:#15803d;
+    --shadow:0 24px 60px rgba(18,32,43,.12);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:var(--sans);font-weight:300;line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{width:min(1120px,92vw);margin:0 auto}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
   a{color:inherit}
-  ::selection{background:var(--accent);color:var(--bg)}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(1160px,100% - 48px);margin:0 auto}
+  .mono{font-family:var(--mono)}
+  .secmeta{font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);margin:0 0 .6rem}
+  .secmeta.accent{color:var(--accent)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 2.5rem}
+  section{padding:clamp(4rem,10vh,5.5rem) 0;border-bottom:1px solid var(--line)}
+
+  /* botões */
+  .btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;font-weight:500;text-decoration:none;border-radius:99px;padding:.85rem 1.6rem;border:1px solid var(--line);color:var(--ink);transition:background .15s,color .15s,border-color .15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-ink)}
+  .btn.sm{font-size:.88rem;padding:.7rem 1.3rem}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:1.5rem;padding:.9rem 0}
-  .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none}
-  .navlinks{margin-left:auto;display:flex;gap:1.4rem;font-size:.85rem;color:var(--ink-dim)}
-  .navlinks a{text-decoration:none}
+  nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:1.5rem;padding:.8rem 0}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:-.01em;text-decoration:none}
+  .navlinks{margin-left:auto;display:flex;gap:1.5rem;font-size:.88rem}
+  .navlinks a{text-decoration:none;color:var(--ink-dim)}
   .navlinks a:hover{color:var(--accent)}
-  #theme{background:none;border:1px solid var(--line);color:var(--ink-dim);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:.85rem}
-  @media(max-width:720px){.navlinks{display:none}}
+  .nav-cta{margin-left:0}
+  #theme{background:none;border:1px solid var(--line);color:var(--ink-dim);border-radius:99px;width:44px;height:44px;cursor:pointer;font-size:.95rem;flex-shrink:0}
+  #theme:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:860px){.navlinks{display:none}.nav-cta{margin-left:auto}}
 
   /* hero */
-  header{padding:clamp(4rem,12vh,8rem) 0 4rem;border-bottom:1px solid var(--line)}
-  h1{
-    font-family:var(--serif);font-optical-sizing:auto;
-    font-size:clamp(2.9rem,10vw,7.5rem);line-height:.92;margin:0;
-    font-weight:500;letter-spacing:-.03em;
-  }
-  .roles{font-size:clamp(1rem,2.4vw,1.35rem);color:var(--ink-dim);margin:1.6rem 0 0;font-weight:300}
+  header{border-bottom:1px solid var(--line);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:26px 26px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:3.5rem;align-items:center;padding:clamp(4rem,11vh,6.5rem) 0 clamp(3.5rem,9vh,5rem)}
+  .badge{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:.35rem .9rem;margin:0 0 1.4rem}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(3rem,8.5vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0}
+  h1 em{color:var(--accent);font-style:italic}
+  .roles{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--ink-dim);margin:1.6rem 0 0}
   .roles b{font-weight:500;color:var(--ink)}
-  .lede{max-width:56ch;margin:2rem 0 0;font-size:1.05rem;color:var(--ink-dim)}
-  .meter{display:flex;flex-wrap:wrap;gap:0 2.4rem;margin-top:3rem;font-family:var(--mono);font-size:.78rem;color:var(--ink-dim)}
-  .meter span b{color:var(--accent);font-weight:500}
+  .lede{max-width:54ch;margin:1rem 0 0;font-size:1.06rem;color:var(--ink-dim)}
+  .ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
+  .meter{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--ink-dim)}
+  .meter b{font-family:var(--serif);font-weight:500;font-size:1.4rem;color:var(--accent);margin-right:.25rem}
 
-  /* sections */
-  section{padding:clamp(3.5rem,9vh,6rem) 0;border-bottom:1px solid var(--line)}
-  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,4.2vw,2.8rem);letter-spacing:-.02em;margin:0 0 2.5rem;line-height:1.1}
-  .secmeta{font-family:var(--mono);font-size:.75rem;color:var(--ink-dim);margin:0 0 .8rem}
+  /* painel de validação */
+  .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;font-family:var(--mono);box-shadow:var(--shadow)}
+  .panel-top{display:flex;align-items:center;gap:8px;padding:.75rem 1rem;border-bottom:1px solid var(--line);background:var(--bg-3)}
+  .panel-top i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+  .panel-top span{margin-left:.5rem;font-size:.75rem;color:var(--ink-dim)}
+  .rows{padding:1rem 1.1rem .4rem;font-size:.8rem}
+  .row{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:.5rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line)}
+  .row.head{border-top:none;font-size:.68rem;letter-spacing:.05em;color:var(--ink-dim);padding-top:0}
+  .row .raw{color:var(--ink-2)}
+  .row .bad{color:var(--warn);text-decoration:line-through}
+  .row .fix{color:var(--accent)}
+  .panel-res{padding:.9rem 1.1rem 1.1rem;border-top:1px solid var(--line)}
+  .panel-res p{margin:0 0 .7rem;font-size:.68rem;letter-spacing:.05em;color:var(--ink-dim)}
+  .bar{display:flex;align-items:center;gap:.6rem;font-size:.7rem;color:var(--ink-dim);margin-bottom:.4rem}
+  .bar span:first-child{width:46px;flex-shrink:0}
+  .bar i{height:10px;border-radius:3px;background:var(--accent);display:block}
+  .bar b{color:var(--ink);font-weight:500}
+  .ok-chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.75rem;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem}
+  .ok-chip i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 
-  /* projects */
-  .proj{
-    display:grid;grid-template-columns:1fr 1.4fr;gap:1rem 3rem;
-    padding:2.2rem 0;border-top:1px solid var(--line);align-items:start;
-  }
-  .proj:first-of-type{border-top:none}
-  .proj h3{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:0;letter-spacing:-.01em}
-  .proj .kicker{font-family:var(--mono);font-size:.72rem;color:var(--accent);margin:.5rem 0 0}
-  .proj p{margin:0 0 1rem;color:var(--ink-dim)}
-  .stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
-  .stack li{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);border:1px solid var(--line);border-radius:99px;padding:.15rem .6rem}
-  .go{font-size:.85rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);padding-bottom:1px}
-  .go:hover{border-color:var(--accent)}
-  @media(max-width:760px){.proj{grid-template-columns:1fr;gap:.8rem}}
+  /* cards */
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:.72rem;color:var(--ink-dim)}
+  .chips li{border:1px solid var(--line);border-radius:99px;padding:.2rem .75rem}
+  .go{font-size:.9rem;font-weight:500;color:var(--accent);text-decoration:none}
+  .go:hover{text-decoration:underline}
 
-  /* skills */
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem}
-  .cols h4{font-family:var(--serif);font-size:1.15rem;font-weight:500;margin:0 0 .3rem}
-  .cols .sub{font-size:.85rem;color:var(--ink-dim);margin:0 0 1rem}
-  .cols ul{list-style:none;padding:0;margin:0;font-size:.92rem;color:var(--ink-dim)}
-  .cols li{padding:.35rem 0;border-bottom:1px solid var(--line)}
+  /* destaque */
+  .feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .feat .shot{background:var(--bg-3);padding:1.2rem;display:flex;align-items:center}
+  .feat .shot img{border-radius:10px;width:100%;height:auto}
+  .feat .body{padding:2.2rem;display:flex;flex-direction:column;gap:1.3rem}
+  .step-lbl{margin:0 0 .2rem;font-family:var(--mono);font-size:.72rem;color:var(--ink-dim)}
+  .feat .body p.txt{margin:0;font-size:1rem}
+  @media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
 
-  /* process */
-  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem}
+  /* grade de projetos */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+  .proj{display:flex;flex-direction:column}
+  .proj .thumb{background:var(--bg-3);aspect-ratio:16/9;padding:.9rem;overflow:hidden}
+  .proj .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:8px}
+  .proj .body{padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;flex-grow:1}
+  .kicker{margin:0;font-family:var(--mono);font-size:.74rem;color:var(--accent)}
+  .proj h3,.wide h3{margin:0;font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:-.01em;line-height:1.2}
+  .proj p.txt{margin:0;color:var(--ink-dim);font-size:.95rem;flex-grow:1}
+  .wide{margin-top:1.5rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .thumb-wide{background:var(--bg-3);padding:.9rem;display:flex;align-items:center}
+  .thumb-wide img{width:100%;height:auto;border-radius:8px}
+  .code{background:var(--bg-3);padding:1.6rem;font-family:var(--mono);font-size:.82rem;line-height:1.7;color:var(--ink-dim);white-space:pre;overflow-x:auto;margin:0}
+  .code b{color:var(--accent);font-weight:500}
+  .wide .body{padding:1.6rem;display:flex;flex-direction:column;gap:.6rem}
+  .wide p.txt{margin:0;color:var(--ink-dim);font-size:.95rem}
+  @media(max-width:860px){.grid,.wide{grid-template-columns:minmax(0,1fr)}}
+
+  /* sobre */
+  .about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3.5rem;align-items:start}
+  .pull{margin:0 0 1.5rem;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;font-weight:400}
+  .about p.txt{margin:0 0 .9rem;color:var(--ink-dim);max-width:60ch}
+  .timeline{padding:1.8rem;display:flex;flex-direction:column;gap:1.2rem;font-family:var(--mono);font-size:.88rem}
+  .timeline div{display:flex;gap:.9rem;align-items:center}
+  .timeline i{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .timeline i.next{background:transparent;border:2px solid var(--accent)}
+  .timeline b{color:var(--ink);font-weight:500}
+  .timeline span{color:var(--ink-dim)}
+  @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+
+  /* stack */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .cols .card{padding:1.8rem}
+  .cols .card:hover{transform:none}
+  .cols h3{margin:0 0 .2rem;font-family:var(--serif);font-weight:500;font-size:1.35rem}
+  .cols .sub{margin:0 0 1.1rem;font-size:.88rem;color:var(--ink-dim)}
+  .cols .chips{color:var(--ink-2)}
+
+  /* processo */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem}
   .step{border-top:2px solid var(--accent-soft);padding-top:.9rem}
-  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.72rem;color:var(--accent)}
-  .step h4{font-family:var(--serif);font-weight:500;font-size:1.05rem;margin:.3rem 0 .3rem}
+  .step:first-child{border-color:var(--accent)}
+  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.74rem;color:var(--accent)}
+  .step h3{margin:.25rem 0;font-family:var(--serif);font-weight:500;font-size:1.15rem}
   .step p{margin:0;font-size:.88rem;color:var(--ink-dim)}
 
-  /* about */
-  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:start}
-  .about p{color:var(--ink-dim);max-width:60ch}
-  .about .pull{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--ink);font-weight:400}
-  .facts{font-family:var(--mono);font-size:.8rem;color:var(--ink-dim);border-left:1px solid var(--line);padding-left:1.4rem}
-  .facts div{padding:.45rem 0}
-  .timeline{border-left:none;padding-left:0;position:relative}
-  .timeline div{position:relative;padding:.7rem 0 .7rem 1.6rem}
-  .timeline .dot{position:absolute;left:0;top:1.05rem;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-  .timeline .dot-next{background:transparent;border:2px solid var(--accent);box-shadow:none}
-  .timeline div:not(:last-child)::before{content:"";position:absolute;left:4px;top:1.6rem;width:1px;height:calc(100% - .6rem);background:var(--line)}
-  @media(max-width:760px){.about{grid-template-columns:1fr}.facts{border-left:none;border-top:1px solid var(--line);padding:1rem 0 0}.timeline{border-top:none;padding-top:0}}
+  /* contato */
+  #contato{border-bottom:none;padding-bottom:2.5rem}
+  .cta{padding:clamp(2rem,5vw,3.5rem);display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;border-radius:28px}
+  .cta:hover{transform:none}
+  .cta h2{margin:0}
+  .cta p{margin:.7rem 0 0;color:var(--ink-dim)}
+  .cta .btns{display:flex;flex-wrap:wrap;gap:.75rem}
+  footer{padding:2rem 0 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--ink-dim)}
 
-  /* contact */
-  .contact{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline}
-  .contact a{font-family:var(--serif);font-size:clamp(1.3rem,3.5vw,2rem);text-decoration:none;font-weight:500;letter-spacing:-.01em}
-  .contact a:hover{color:var(--accent)}
-  footer{padding:2.5rem 0;font-size:.78rem;color:var(--ink-dim);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.card:hover{transform:none}}
 </style>
+<script>
+  (function(){try{var s=localStorage.getItem('vb-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();
+</script>
 </head>
 <body>
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">Victor Bandeira</a>
     <div class="navlinks">
+      <a href="#destaque">Destaque</a>
       <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
       <a href="#stack">Stack</a>
-      <a href="#processo">Processo</a>
       <a href="#contato">Contato</a>
     </div>
-    <button id="theme" aria-label="Alternar tema">◐</button>
+    <a class="btn sm nav-cta" href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
+    <button id="theme" aria-label="Alternar tema claro/escuro">◐</button>
   </div>
 </nav>
 
 <header id="top">
-  <div class="wrap">
-    <h1>Dados que<br>viram decisão</h1>
-    <p class="roles"><b>Analista de Dados</b> — SQL, Python, Power BI</p>
-    <p class="lede">Pego bases grandes e bagunçadas, limpo, modelo e entrego a resposta em um painel que alguém consegue usar na segunda de manhã.</p>
-    <div class="meter">
-      <span><b>5</b> projetos publicados</span>
-      <span><b>240k+</b> registros tratados</span>
-      <span><b>Indaiatuba/SP</b> — presencial ou remoto</span>
-      <span><b>CLT</b> ou <b>PJ</b></span>
+  <div class="wrap hero">
+    <div>
+      <p class="badge"><span class="pulse"></span>Disponível para Analista de Dados Jr. · BI</p>
+      <h1>Dados que<br>viram <em>decisão</em></h1>
+      <p class="roles"><b>Analista de Dados</b> — SQL, Python, Power BI</p>
+      <p class="lede">Transformo bases bagunçadas em indicadores confiáveis: limpo, valido e entrego um painel que alguém consegue usar na segunda de manhã.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#projetos">Ver projetos →</a>
+        <a class="btn" href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Bandeira1">GitHub</a>
+      </div>
+      <div class="meter">
+        <span><b>6</b>projetos publicados</span>
+        <span><b>240k+</b>registros tratados</span>
+        <span><b>CLT/PJ</b>Indaiatuba/SP ou remoto</span>
+      </div>
+    </div>
+
+    <div class="panel" role="img" aria-label="Exemplo de validação de dados: valores brutos, leituras erradas e valores corrigidos, com o resultado em séries por ODS">
+      <div class="panel-top"><i></i><i></i><i></i><span>pipeline_ods.py — validação</span></div>
+      <div class="rows">
+        <div class="row head"><span>BRUTO</span><span>LEITURA ERRADA</span><span>CORRIGIDO</span></div>
+        <div class="row"><span class="raw">2.1739130</span><span class="bad">2.173.913.043…</span><span class="fix">✓ 2,17</span></div>
+        <div class="row"><span class="raw">1,240.68</span><span class="bad">(vazio)</span><span class="fix">✓ 1.240,68</span></div>
+        <div class="row"><span class="raw">&gt;95</span><span class="bad">95</span><span class="fix">✓ 95 · flag &gt;</span></div>
+        <div class="row"><span class="raw">duplicadas</span><span class="bad">130 linhas</span><span class="fix">✓ 0</span></div>
+      </div>
+      <div class="panel-res">
+        <p>RESULTADO · SÉRIES POR ODS</p>
+        <div class="bar"><span>ODS 03</span><i style="width:62%"></i><b>21</b></div>
+        <div class="bar"><span>ODS 04</span><i style="width:50%;opacity:.8"></i><b>17</b></div>
+        <div class="bar"><span>ODS 08</span><i style="width:41%;opacity:.65"></i><b>14</b></div>
+        <div class="bar"><span>ODS 01</span><i style="width:35%;opacity:.5"></i><b>12</b></div>
+        <span class="ok-chip"><i></i>781 linhas validadas · pronto para BI</span>
+      </div>
     </div>
   </div>
 </header>
+
+<section id="destaque">
+  <div class="wrap">
+    <p class="secmeta accent">Projeto em destaque · out/2026</p>
+    <h2>Dos dados sujos ao insight: ODS Brasil</h2>
+    <article class="card feat">
+      <div class="shot"><img src="images/ods.jpg" alt="Dashboard Power BI dos indicadores ODS do Brasil" loading="lazy"></div>
+      <div class="body">
+        <div><p class="step-lbl">01 · PROBLEMA</p><p class="txt">Dados da ONU com decimais quebrados (2,17 virava 2 quatrilhões), 130 registros duplicados e uma série com valores impossíveis.</p></div>
+        <div><p class="step-lbl">02 · SOLUÇÃO</p><p class="txt">Pipeline BigQuery → Python com validação automática e modelo no Power BI com medidas DAX que nunca misturam unidades.</p></div>
+        <div><p class="step-lbl">03 · RESULTADO</p><p class="txt">Dashboard confiável com 16 ODS e 119 séries, filtrável por objetivo, série e ano, com variação por indicador.</p></div>
+        <ul class="chips"><li>BigQuery</li><li>Python</li><li>Power BI</li><li>DAX</li></ul>
+        <a class="btn primary sm" style="align-self:flex-start" href="https://github.com/Bandeira1/ods-brasil-dados-sujos-ao-insight">Ver no GitHub →</a>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section id="projetos">
   <div class="wrap">
     <p class="secmeta">Seleção de projetos · 2025—2026</p>
     <h2>O que eu construí</h2>
+    <div class="grid">
+      <article class="card proj">
+        <div class="thumb"><img src="images/olist.jpg" alt="Dashboard Looker Studio da análise de atrasos de entrega" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">Python · Pandas · Looker Studio</p>
+          <h3>R$ 1,35 Milhão Perdidos no Caminho</h3>
+          <p class="txt">100 mil pedidos do e-commerce brasileiro: atrasos de entrega ligados a R$ 1,35 milhão em receita impactada. Parceria com a Semantix.</p>
+          <a class="go" href="https://github.com/Bandeira1/o-preco-do-atraso">Ver no GitHub →</a>
+        </div>
+      </article>
+      <article class="card proj">
+        <div class="thumb"><img src="images/londres.jpg" alt="Dashboard Power BI de criminalidade em Londres 2008–2016" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">BigQuery · Python · Power BI</p>
+          <h3>Decifrando Londres</h3>
+          <p class="txt">6,45 milhões de crimes (2008–2016) com CTEs no BigQuery: queda até 2014, retomada depois, e Violence Against the Person crescendo 45%.</p>
+          <a class="go" href="https://github.com/Bandeira1/decifrando-londres">Ver no GitHub →</a>
+        </div>
+      </article>
+      <article class="card proj">
+        <div class="thumb"><img src="images/enem.jpg" alt="Dashboard Looker Studio do ENEM 2023 em São Paulo" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">Python · SQL · Looker Studio</p>
+          <h3>O Que 141 Mil Provas Revelam</h3>
+          <p class="txt">141.339 candidatos do ENEM-SP integrados de três tabelas, comparando municípios, tipo de escola e dificuldade por área. Projeto final EBAC.</p>
+          <a class="go" href="https://github.com/Bandeira1/o-que-141-mil-provas-revelam">Ver no GitHub →</a>
+        </div>
+      </article>
+      <article class="card proj">
+        <div class="thumb"><img src="images/vendas.jpg" alt="Dashboard Power BI de vendas por produto" loading="lazy"></div>
+        <div class="body">
+          <p class="kicker">Power BI · DAX · Power Query</p>
+          <h3>Faro Certo para Vendas</h3>
+          <p class="txt">R$ 126 milhões em receita analisados por produto e mercado, com medidas DAX e leitura rápida para o time comercial.</p>
+          <a class="go" href="https://github.com/Bandeira1/faro-certo-para-vendas">Ver no GitHub →</a>
+        </div>
+      </article>
+    </div>
 
-    <article class="proj">
-      <div>
-        <h3>R$ 1,35 Milhão Perdidos no Caminho</h3>
-        <p class="kicker">Python · Pandas · Looker Studio</p>
-      </div>
-      <div>
-        <p>Cerca de 100 mil pedidos do e-commerce brasileiro analisados de ponta a ponta. A investigação de atrasos de entrega apontou um impacto de R$ 1,35 milhão em receita associada a rotas e prazos mal calibrados. Projeto desenvolvido em parceria com a Semantix.</p>
-        <ul class="stack"><li>Python</li><li>Pandas</li><li>Looker Studio</li></ul>
-        <a class="go" href="https://github.com/Bandeira1/o-preco-do-atraso">Ver no GitHub</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>Decifrando Londres</h3>
-        <p class="kicker">BigQuery · Python · Power BI</p>
-      </div>
-      <div>
-        <p>Pipeline completo sobre dados criminais de Londres: consultas em BigQuery com CTEs, scripts Python para exportação e um dashboard Power BI em tema escuro com formatação condicional para destacar bairros e períodos críticos.</p>
-        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>Python</li><li>Power BI</li></ul>
-        <a class="go" href="https://github.com/Bandeira1/decifrando-londres">Ver no GitHub</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>O Que 141 Mil Provas Revelam</h3>
-        <p class="kicker">Pipeline · Looker Studio</p>
-      </div>
-      <div>
-        <p>Mais de 141 mil registros de candidatos do ENEM no estado de São Paulo, integrados a partir de três tabelas e publicados em um dashboard interativo com scorecards de KPI e filtros por região e perfil. Projeto final da formação EBAC.</p>
-        <ul class="stack"><li>Python</li><li>SQL</li><li>Looker Studio</li></ul>
-        <a class="go" href="https://github.com/Bandeira1/o-que-141-mil-provas-revelam">Ver no GitHub</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
+    <article class="card wide">
+      <div class="thumb-wide"><img src="images/sabores.jpg" alt="Dashboard Power BI do restaurante O Sabor da Terra" loading="lazy"></div>
+      <div class="body">
+        <p class="kicker">MySQL · Modelagem relacional · Power BI</p>
         <h3>SQL com Tempero</h3>
-        <p class="kicker">MySQL · Modelagem relacional</p>
-      </div>
-      <div>
-        <p>Banco relacional construído do zero para o cardápio de um restaurante, demonstrando fundamentos: DDL e DML, relacionamentos, JOINs em vários níveis, views e funções. Serve como base de estudo e referência de consultas.</p>
-        <ul class="stack"><li>MySQL</li><li>DDL/DML</li><li>Views</li></ul>
-        <a class="go" href="https://github.com/Bandeira1/sql-com-tempero">Ver no GitHub</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>Faro Certo para Vendas</h3>
-        <p class="kicker">Power BI · DAX · Power Query</p>
-      </div>
-      <div>
-        <p>Dashboard de vendas e comportamento de clientes construído com tratamento em Power Query e medidas em DAX, com foco em leitura rápida dos indicadores pelo time comercial.</p>
-        <ul class="stack"><li>Power BI</li><li>DAX</li><li>Power Query</li></ul>
-        <a class="go" href="https://github.com/Bandeira1/faro-certo-para-vendas">Ver no GitHub</a>
+        <p class="txt">Banco relacional do zero para um restaurante (DDL/DML, JOINs, views e funções) e um painel de vendas em cima dele: R$ 2.239 em 49 pedidos, com receita por dia, categoria e funcionário.</p>
+        <p class="txt"><b style="color:var(--warn);font-weight:500">Achado:</b> 55% dos pedidos apontam para clientes que não existem no cadastro, uma falha de integridade que a chave estrangeira deveria ter barrado.</p>
+        <a class="go" href="https://github.com/Bandeira1/sql-com-tempero">Ver no GitHub →</a>
       </div>
     </article>
   </div>
@@ -221,13 +332,13 @@
     <div>
       <p class="secmeta">Sobre</p>
       <p class="pull">Vim do comercial. Passei anos ouvindo perguntas que ninguém conseguia responder com número — e fui atrás das ferramentas para responder.</p>
-      <p>Sou formado em Análise e Desenvolvimento de Sistemas pelo CEUNSP e concluí a formação de Analista de Dados na EBAC. Trabalhei como Analista Comercial na Bandeira Materiais para Construção, onde aprendi que um relatório só vale alguma coisa se quem lê toma uma decisão depois.</p>
-      <p>Hoje trabalho com SQL, Python e Power BI para transformar bases brutas em indicadores que sustentam essas decisões. Busco oportunidade na posição de Analista de Dados Jr., BI ou Analista de Negócios.</p>
+      <p class="txt">Formado em Análise e Desenvolvimento de Sistemas pelo CEUNSP e Analista de Dados pela EBAC. Como Analista Comercial na Bandeira Materiais para Construção, aprendi que um relatório só vale algo se quem lê toma uma decisão depois.</p>
+      <p class="txt">Hoje uso SQL, Python e Power BI para transformar bases brutas em indicadores que sustentam essas decisões. Busco oportunidade como Analista de Dados Jr., BI ou Analista de Negócios.</p>
     </div>
-    <div class="facts timeline">
-      <div><span class="dot"></span>2022 — ADS · CEUNSP</div>
-      <div><span class="dot"></span>2026 — Analista de Dados · EBAC</div>
-      <div><span class="dot dot-next"></span>Próximo passo — PL-300</div>
+    <div class="card timeline">
+      <div><i></i><span><b>2022</b> — ADS · CEUNSP</span></div>
+      <div><i></i><span><b>2026</b> — Analista de Dados · EBAC</span></div>
+      <div><i class="next"></i><span><b>Próximo</b> — Certificação PL-300</span></div>
     </div>
   </div>
 </section>
@@ -237,38 +348,17 @@
     <p class="secmeta">Ferramentas</p>
     <h2>Com o que eu trabalho</h2>
     <div class="cols">
-      <div>
-        <h4>Dados e consulta</h4>
-        <p class="sub">Da extração ao modelo</p>
-        <ul>
-          <li>SQL — CTEs, window functions</li>
-          <li>MySQL</li>
-          <li>BigQuery</li>
-          <li>Modelagem relacional</li>
-          <li>Otimização com EXPLAIN</li>
-        </ul>
+      <div class="card">
+        <h3>Dados e consulta</h3><p class="sub">Da extração ao modelo</p>
+        <ul class="chips"><li>SQL · CTEs</li><li>Window functions</li><li>MySQL</li><li>BigQuery</li><li>Modelagem relacional</li><li>EXPLAIN</li></ul>
       </div>
-      <div>
-        <h4>Python</h4>
-        <p class="sub">Limpeza e automação</p>
-        <ul>
-          <li>Pandas</li>
-          <li>Tratamento de dados</li>
-          <li>Exportação CSV / Parquet</li>
-          <li>Pipelines em notebook</li>
-          <li>Airflow (fundamentos)</li>
-        </ul>
+      <div class="card">
+        <h3>Python</h3><p class="sub">Limpeza e automação</p>
+        <ul class="chips"><li>Pandas</li><li>Tratamento de dados</li><li>CSV / Parquet</li><li>Pipelines</li><li>Airflow (fundamentos)</li></ul>
       </div>
-      <div>
-        <h4>Visualização</h4>
-        <p class="sub">Onde o dado vira resposta</p>
-        <ul>
-          <li>Power BI</li>
-          <li>DAX</li>
-          <li>Power Query</li>
-          <li>Looker Studio</li>
-          <li>Design de indicadores</li>
-        </ul>
+      <div class="card">
+        <h3>Visualização</h3><p class="sub">Onde o dado vira resposta</p>
+        <ul class="chips"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Looker Studio</li><li>Design de indicadores</li></ul>
       </div>
     </div>
   </div>
@@ -279,44 +369,44 @@
     <p class="secmeta">Método</p>
     <h2>Como eu conduzo uma análise</h2>
     <div class="steps">
-      <div class="step"><h4>Pergunta</h4><p>Entender qual decisão depende desse número.</p></div>
-      <div class="step"><h4>Coleta</h4><p>Levantar as fontes e checar o que existe de fato.</p></div>
-      <div class="step"><h4>Limpeza</h4><p>Nulos, duplicatas, tipos, outliers — antes de qualquer gráfico.</p></div>
-      <div class="step"><h4>Modelagem</h4><p>Estruturar tabelas e métricas que aguentem novas perguntas.</p></div>
-      <div class="step"><h4>Análise</h4><p>Cruzar, comparar, testar a hipótese até ela quebrar ou se sustentar.</p></div>
-      <div class="step"><h4>Entrega</h4><p>Painel e leitura escrita: o que achei e o que fazer com isso.</p></div>
+      <div class="step"><h3>Pergunta</h3><p>Qual decisão depende desse número.</p></div>
+      <div class="step"><h3>Coleta</h3><p>Fontes levantadas e checadas.</p></div>
+      <div class="step"><h3>Limpeza</h3><p>Nulos, duplicatas, tipos, outliers — antes de qualquer gráfico.</p></div>
+      <div class="step"><h3>Modelagem</h3><p>Tabelas e métricas que aguentam novas perguntas.</p></div>
+      <div class="step"><h3>Análise</h3><p>Testar a hipótese até quebrar ou se sustentar.</p></div>
+      <div class="step"><h3>Entrega</h3><p>Painel e leitura escrita: o que achei e o que fazer.</p></div>
     </div>
   </div>
 </section>
 
 <section id="contato">
   <div class="wrap">
-    <p class="secmeta">Contato</p>
-    <h2>Vamos conversar</h2>
-    <div class="contact">
-      <a href="https://github.com/Bandeira1">GitHub</a>
-      <a href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
-      <a href="mailto:bandeiravitor6@gmail.com">E-mail</a>
+    <div class="card cta">
+      <div>
+        <p class="secmeta">Contato</p>
+        <h2>Vamos conversar?</h2>
+        <p>bandeiravitor6@gmail.com · Indaiatuba/SP</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="mailto:bandeiravitor6@gmail.com">Enviar e-mail</a>
+        <a class="btn" href="https://www.linkedin.com/in/victor-bandeira-448b1a206/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Bandeira1">GitHub</a>
+      </div>
     </div>
+    <footer>
+      <span>© 2026 Victor Bandeira</span>
+      <span>Indaiatuba, São Paulo</span>
+    </footer>
   </div>
 </section>
-
-<div class="wrap">
-  <footer>
-    <span>© 2026 Victor Bandeira</span>
-    <span>Indaiatuba, São Paulo</span>
-  </footer>
-</div>
 
 <script>
   (function(){
     var btn=document.getElementById('theme');
     var root=document.documentElement;
-    try{var saved=localStorage.getItem('vb-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
     btn.addEventListener('click',function(){
       var cur=root.getAttribute('data-theme');
-      var isLight = cur ? cur==='light' : !window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var next = isLight ? 'dark':'light';
+      var next=cur==='light'?'dark':'light';
       root.setAttribute('data-theme',next);
       try{localStorage.setItem('vb-theme',next);}catch(e){}
     });
